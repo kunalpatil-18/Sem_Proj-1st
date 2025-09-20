@@ -1,0 +1,200 @@
+/* ------------------ GLOBAL RESET ------------------ */
+/* ------------------ GLOBAL RESET ------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #74ebd5, #9face6);
+  color: #333;
+}
+
+/* ------------------ NAVIGATION BAR ------------------ */
+nav {
+  background: #2c3e50;   /* Solid Color */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  color: white;
+}
+
+nav h1 {
+  font-size: 24px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #f4d03f;
+}
+
+/* ------------------ HOMEPAGE LANDING ------------------ */
+.landing {
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+    url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1470&q=80')
+    no-repeat center/cover;
+}
+
+.landing h2 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.landing p {
+  font-size: 18px;
+  max-width: 600px;
+}
+
+/* ------------------ FORM SECTIONS ------------------ */
+section {
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.form-box {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  width: 320px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.form-box h3 {
+  margin-bottom: 15px;
+  text-align: center;
+  color: #333;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #6c5ce7;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-box button:hover {
+  background: #4834d4;
+}
+
+/* ------------------ ADMIN DASHBOARD ------------------ */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card button {
+  padding: 8px 16px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #555;
+}
+
+/* ------------------ LOGOUT PAGE ------------------ */
+.logout-box {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+  max-width: 400px;
+  width: 90%;
+}
+
+.logout-box h2 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.logout-box p {
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.logout-box a {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #6c5ce7;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.logout-box a:hover {
+  background: #4834d4;
+}
+
+/* ------------------ FOOTER ------------------ */
+footer {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}

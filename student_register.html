@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <h1>RoomRental</h1>
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="student_register.html">Student Register</a></li>
+      <li><a href="owner_register.html">Owner Register</a></li>
+      <li><a href="add_room.html">Add Room</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <div class="form-box">
+      <h3>Student Registration</h3>
+      <form id="studentForm" onsubmit="return verifyForm(event)">
+
+        <!-- Email -->
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your Email" required>
+        <button type="button" onclick="sendEmailOTP()">Send Email OTP</button>
+        <input type="text" id="emailOtpInput" placeholder="Enter OTP sent to Email" disabled required>
+        <small id="emailStatus"></small>
+
+        <!-- Username -->
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter Username" required>
+
+        <!-- Password -->
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter Password" required>
+        <label>Re-enter Password</label>
+        <input type="password" id="confirmPassword" placeholder="Re-enter Password" required>
+
+        <!-- Phone -->
+        <label>Contact Number</label>
+        <input type="tel" id="phone" placeholder="Enter Phone Number" required>
+        <button type="button" onclick="sendPhoneOTP()">Send Phone OTP</button>
+        <input type="text" id="phoneOtpInput" placeholder="Enter OTP sent to Phone" disabled required>
+        <small id="phoneStatus"></small>
+
+        <!-- Submit -->
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    let emailOTP, phoneOTP;
+    let emailVerified = false;
+    let phoneVerified = false;
+
+    // Generate and "send" Email OTP
+    function sendEmailOTP() {
+      emailOTP = Math.floor(1000 + Math.random() * 9000); // 4-digit OTP
+      alert("Email OTP sent: " + emailOTP); // In real project, it would be sent via email
+      document.getElementById("emailOtpInput").disabled = false;
+      document.getElementById("emailOtpInput").addEventListener("input", function () {
+        if (this.value == emailOTP) {
+          emailVerified = true;
+          document.getElementById("emailStatus").innerText = "✅ Email Verified!";
+        }
+      });
+    }
+
+    // Generate and "send" Phone OTP
+    function sendPhoneOTP() {
+      phoneOTP = Math.floor(1000 + Math.random() * 9000);
+      alert("Phone OTP sent: " + phoneOTP); // In real project, it would be sent via SMS
+      document.getElementById("phoneOtpInput").disabled = false;
+      document.getElementById("phoneOtpInput").addEventListener("input", function () {
+        if (this.value == phoneOTP) {
+          phoneVerified = true;
+          document.getElementById("phoneStatus").innerText = "✅ Phone Verified!";
+        }
+      });
+    }
+
+    // Verify entire form before submission
+    function verifyForm(event) {
+      event.preventDefault(); // prevent auto-submit
+
+      let pass = document.getElementById("password").value;
+      let confirmPass = document.getElementById("confirmPassword").value;
+
+      if (pass !== confirmPass) {
+        alert("❌ Passwords do not match!");
+        return false;
+      }
+
+      if (!emailVerified) {
+        alert("❌ Please verify your Email with OTP!");
+        return false;
+      }
+
+      if (!phoneVerified) {
+        alert("❌ Please verify your Phone Number with OTP!");
+        return false;
+      }
+
+      alert("✅ Registration Successful!");
+      return true;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Step 1: Request Email OTP
+    function sendEmailOTP() {
+      const email = document.getElementById("email").value;
+      if (!email) {
+        alert("Enter email first!");
+        return;
+      }
+
+      // Call backend API to send OTP
+      fetch("/send-email-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+      }).then(res => res.json())
+        .then(data => alert(data.message));
+    }
+
+    // Step 2: Request Phone OTP
+    function sendPhoneOTP() {
+      const phone = document.getElementById("phone").value;
+      if (!phone) {
+        alert("Enter contact number first!");
+        return;
+      }
+
+      // Call backend API to send OTP
+      fetch("/send-phone-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone })
+      }).then(res => res.json())
+        .then(data => alert(data.message));
+    }
+
+    // Step 3: Register (after OTP verification)
+    function registerOwner(event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value;
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const rePassword = document.getElementById("repassword").value;
+      const phone = document.getElementById("phone").value;
+      const emailOtp = document.getElementById("emailOtp").value;
+      const phoneOtp = document.getElementById("phoneOtp").value;
+
+      if (password !== rePassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      fetch("/register-owner", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, username, password, phone, emailOtp, phoneOtp })
+      }).then(res => res.json())
+        .then(data => alert(data.message));
+    }
+  </script>
+</head>
+<body>
+
+  <nav>
+    <h1>RoomRental</h1>
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="student_register.html">Student Register</a></li>
+      <li><a href="owner_register.html">Owner Register</a></li>
+      <li><a href="add_room.html">Add Room</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <div class="form-box">
+      <h3>Owner Registration</h3>
+      <form onsubmit="registerOwner(event)">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="password" id="repassword" placeholder="Re-enter Password" required>
+        <input type="email" id="email" placeholder="Email (Optional)">
+        <button type="button" onclick="sendEmailOTP()">Send Email OTP</button>
+        <input type="text" id="emailOtp" placeholder="Enter OTP">
+        <input type="tel" id="phone" placeholder="Contact Number" required>
+        <button type="button" onclick="sendPhoneOTP()">Send Phone OTP</button>
+        <input type="text" id="phoneOtp" placeholder="Enter OTP">
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </section>
+
+</body>
+</html>
